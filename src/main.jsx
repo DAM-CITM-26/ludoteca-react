@@ -12,8 +12,9 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-// Solo en la app publicada (npm run build): en desarrollo, el service
-// worker guardaría versiones viejas de la app mientras programáis
+// Registra el service worker (public/sw.js): con él, la app abre sin conexión.
+// Solo en la app publicada (npm run build): en desarrollo guardaría versiones
+// viejas de la app mientras programáis. Y solo si el navegador lo admite.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js')
 }
